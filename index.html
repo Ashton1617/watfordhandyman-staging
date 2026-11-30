@@ -324,6 +324,7 @@ html.still .hero h1 .w span,html.still .hero h1 .it,html.still .hero .cta,html.s
 .cmp-range:focus-visible~.cmp-handle{outline:3px solid var(--navy);outline-offset:4px}
 .cmp figcaption{margin-top:.9rem;font-size:.95rem;color:var(--dim);line-height:1.45}.cmp figcaption b{display:block;color:var(--ink);font-weight:700;margin-bottom:.15rem}
 .reviews.six .review{padding:1.15rem 1.25rem;gap:.8rem}.reviews.six .review p{font-size:clamp(.95rem,.9rem + .25vw,1.1rem);line-height:1.4}.reviews.six .review footer{font-size:.66rem}
+.review footer .tp-s{color:#007f55;letter-spacing:.12em;margin-right:.5rem}.review footer time{white-space:nowrap}
 .review.tp{text-decoration:none;background:var(--navy);border-color:var(--navy);color:var(--bone);justify-content:center}.review.tp:hover{transform:translateY(-3px)}
 .review.tp .tp-score{font-family:var(--font);font-style:normal;font-weight:800;font-variation-settings:"wdth" 116;font-size:2.6rem;line-height:1;letter-spacing:-.02em}.review.tp .tp-score span{font-size:1rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-left:.4rem;color:var(--bone-dim)}
 .review.tp .tp-stars{font-family:var(--font);font-style:normal;color:#00b67a;font-size:1.35rem;letter-spacing:.12em;line-height:1}
@@ -445,18 +446,21 @@ var fit=function(){d.style.setProperty('--promo-h',p.offsetHeight+'px');t.style.
     </div>
     <div class="wrap">
       <div class="reviews six">
+        <blockquote class="review rv"><p>I never use anyone else. Meticulous and thorough to a fault.&rdquo;</p><footer><span class="tp-s" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>Rochelle W &middot; <time datetime="2026-11-27">27 Nov 2026</time> &middot; Trustpilot</footer></blockquote>
+        <blockquote class="review rv" style="transition-delay:.06s"><p>Would definitely recommend. Have used twice now and each time they&rsquo;ve done such a good job. Very friendly and communicated really well. Got exactly what I was looking for they do a really clean job. Will use again!&rdquo;</p><footer><span class="tp-s" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>Clare D &middot; <time datetime="2026-11-14">14 Nov 2026</time> &middot; Trustpilot</footer></blockquote>
+        <blockquote class="review rv" style="transition-delay:.12s"><p>Very helpful and professional service.&rdquo;</p><footer><span class="tp-s" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>Shain G &middot; <time datetime="2026-10-24">24 Oct 2026</time> &middot; Trustpilot</footer></blockquote>
+        <blockquote class="review rv"><p>I moved into a house last year needing a fair bit of work and I have relied on the handyman services for much of this. Putting up blinds, securing fencing and garden door, patio paving, the list goes on. Also give friendly advice. I wholeheartedly recommend.&rdquo;</p><footer><span class="tp-s" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>W of London &middot; <time datetime="2026-10-02">2 Oct 2026</time> &middot; Trustpilot</footer></blockquote>
         <blockquote class="review rv"><p>Very professional and tidy work. Job was completed in minimal time and to a high standard. Would use again and recommend.&rdquo;</p><footer>Ashley H &middot; Kings Langley, WD4</footer></blockquote>
         <blockquote class="review rv" style="transition-delay:.06s"><p>Odd jobs, mirror hanging, pictures up and assembling flat pack wardrobe. Excellent workmanship, clean &amp; tidy, clearly very experienced, highly recommend.&rdquo;</p><footer>Sumayya L &middot; Berkhamsted, HP4</footer></blockquote>
         <blockquote class="review rv" style="transition-delay:.12s"><p>Really good service, very precise and quality job hanging pictures, very friendly and enjoyable to have in the house.&rdquo;</p><footer>Poppy D &middot; Hemel Hempstead, HP3</footer></blockquote>
         <blockquote class="review rv" style="transition-delay:.18s"><p>I booked Watford Handyman to put a long mirror back on a wall together with a couple of shelves and an additional shelf in a wardrobe. All completed successfully, did very well considering it&rsquo;s a Victorian property. Arrived on time and cleared up afterwards. Would certainly book again.&rdquo;</p><footer>Sandra Kay &middot; Watford</footer></blockquote>
-        <blockquote class="review rv" style="transition-delay:.24s"><p>I moved into a house last year needing a fair bit of work and I have relied on the handyman services for much of this. Putting up blinds, securing fencing and garden door, patio paving, the list goes on. Also give friendly advice. I wholeheartedly recommend.&rdquo;</p><footer>W of London &middot; Watford</footer></blockquote>
         <div class="review tp rv fallback" style="transition-delay:.3s" id="tp-card" data-note="remove the fallback class once TrustBox is enabled in Trustpilot Business; the widget then loads and shows the live score">
           <div class="trustpilot-widget" data-locale="en-GB" data-template-id="53aa8807dec7e10d38f59f32" data-businessunit-id="6447d971345ebeb381a049d7" data-style-height="150px" data-style-width="100%" data-theme="dark"><a href="https://uk.trustpilot.com/review/watfordhandyman.uk" target="_blank" rel="noopener">Trustpilot</a></div>
           <div class="tp-static"><p class="tp-score"><b>4.8</b> <span>Excellent</span></p><p class="tp-stars" aria-label="4.8 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p class="tp-body">47 reviews on Trustpilot.</p></div>
           <footer><a href="https://uk.trustpilot.com/review/watfordhandyman.uk" target="_blank" rel="noopener">Read all our reviews on Trustpilot &rarr;</a></footer>
         </div>
       </div>
-      <p class="reviews-src rv">Customer feedback from our customers and from Trustpilot, where Watford Handyman is rated 4.8 out of 5.</p>
+      <p class="reviews-src rv">Newest reviews first. Dated reviews are from Trustpilot, where Watford Handyman is rated 4.8 out of 5 from 47 reviews (30 November 2026).</p>
     </div>
   </section>
 
