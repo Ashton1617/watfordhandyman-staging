@@ -104,6 +104,19 @@ p.lede{font-size:clamp(1.05rem,1rem + .45vw,1.35rem);line-height:1.45;max-width:
 /* marquee */
 .marquee{background:var(--navy);color:rgba(241,236,226,.8);border-block:1px solid var(--line-dark);overflow:hidden;padding:1.05rem 0;font-variation-settings:"wdth" 112;font-weight:700;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase}
 .marquee-track{display:flex;width:max-content;animation:mq 52s linear infinite}
+/* December 2026 voucher ticker: fixed above the header; removes itself on 1 Jan 2027 (script under the bar) */
+:root{--promo-h:2.6rem}html.no-promo{--promo-h:0px}html.no-promo .promo{display:none}
+html{scroll-padding-top:calc(5rem + var(--promo-h))}.head{top:var(--promo-h)}
+.promo{position:fixed;inset:0 0 auto 0;z-index:56;display:block;overflow:hidden;background:var(--orange);color:var(--ink);text-decoration:none;font-variation-settings:"wdth" 112;font-weight:800;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;box-shadow:0 12px 30px -18px rgba(0,0,0,.85)}
+.promo-track{display:flex;width:max-content;animation:promo 26s linear infinite;will-change:transform}
+.promo-set{display:flex;align-items:center;flex:none}
+.promo-set>span{display:inline-flex;align-items:center;gap:1.5rem;padding:.72rem 1.5rem .72rem 0;white-space:nowrap}
+.promo-set>span::after{content:"\2726";font-size:.85em;opacity:.5}
+.promo b{background:var(--ink);color:var(--orange);padding:.2rem .65rem;border-radius:999px;font-weight:800;margin-right:-.9rem}
+.promo i{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.35em;line-height:1}
+.promo:hover .promo-track,.promo:focus-visible .promo-track{animation-play-state:paused}
+.promo:focus-visible{outline:3px solid var(--navy);outline-offset:-3px}
+@keyframes promo{to{transform:translateX(-25%)}}
 .marquee span{display:inline-flex;align-items:center;gap:1.8rem;padding-right:1.8rem}.marquee .tick{color:var(--orange);width:.9rem;height:.9rem}
 
 /* sections */
@@ -283,6 +296,7 @@ html.still .hero h1 .w span,html.still .hero h1 .it,html.still .hero .cta,html.s
 @media(prefers-reduced-motion:reduce){
   .rv,.cl{opacity:1;transform:none;clip-path:none;transition:none}
   .hero-media img,.marquee-track,.stamp svg,.scroll-hint i{animation:none}
+  .promo-track{animation:none;width:auto;justify-content:center}.promo-set[aria-hidden]{display:none}.promo-set{flex-wrap:wrap;justify-content:center}.promo-set>span{white-space:normal;padding:.3rem .7rem}
   .hero h1 .w span,.hero h1 .it,.hero .cta,.hero-facts,.hero-award{animation:none;transform:none;opacity:1}
   .bigtick path{animation:none;stroke-dashoffset:0}
   .list-stage{height:auto}.list-pin{position:static;height:auto;padding:clamp(5rem,12vh,8rem) 0}
@@ -318,6 +332,11 @@ html.still .hero h1 .w span,html.still .hero h1 .it,html.still .hero .cta,html.s
 </style>
 </head>
 <body>
+<a class="promo" id="promo" href="#book" aria-label="December offer: £20 voucher when you spend £135, minimum 3.5 hour booking, in December 2026. Redeem it with any additional handyman booking in 2027. Book now."><div class="promo-track" id="promo-track"><div class="promo-set"><span><i>December offer</i></span><span><b>£20 voucher</b> when you spend £135</span><span>Min 3.5 hr booking in December 2026</span><span>Redeem with any additional handyman booking in 2027</span><span>Book now &rarr;</span></div></div></a>
+<script>/* the offer ends with December 2026, so the bar hides itself from 1 Jan 2027 without a redeploy */
+(function(){var d=document.documentElement,p=document.getElementById('promo'),t=document.getElementById('promo-track'),s=t.firstElementChild;if(Date.now()>=Date.UTC(2027,0,1)){d.classList.add('no-promo');return}
+for(var i=0;i<3;i++){var c=s.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c)}/* 4 copies: the keyframe slides exactly one copy (25%), so the loop has no seam */
+var fit=function(){d.style.setProperty('--promo-h',p.offsetHeight+'px');t.style.animationDuration=Math.max(12,Math.round(s.offsetWidth/60))+'s'};fit();addEventListener('resize',fit);addEventListener('load',fit)})();</script>
 
 <header class="head" id="head">
   <a class="mark" href="#top" aria-label="Watford Handyman — top of page"><img src="assets/logo-sm.png" alt="Watford Handyman — the professional alternative to DIY, established 2005" width="520" height="323" decoding="async"></a>
@@ -339,7 +358,7 @@ html.still .hero h1 .w span,html.still .hero h1 .it,html.still .hero .cta,html.s
       <p class="lede">Fixing to walls, painting and decorating, flat-pack assembly, minor electrical and the odd jobs in between. Send us your list; we come back with a time and a price.</p>
       <p class="cta"><a class="btn btn-bone" href="#book"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Book a handyman</a><a class="btn btn-ghost" href="#services">See what we charge</a></p>
       </div>
-      <aside class="hero-award"><a class="hero-tp" href="https://uk.trustpilot.com/review/watfordhandyman.uk" target="_blank" rel="noopener" aria-label="Watford Handyman on Trustpilot: 4.7 out of 5 from 40 reviews"><span class="hero-tp-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.1 7.7.6-5.9 5 1.8 7.5L12 17.7l-6.7 4 1.8-7.5-5.9-5 7.7-.6z"/></svg><span class="hero-tp-word">Trustpilot</span></span><span class="hero-tp-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="hero-tp-score"><b>4.7</b> &middot; Excellent &middot; 40&nbsp;reviews</span></a><img src="assets/prestige-award-2026-27.jpg" alt="London &amp; South East England Prestige Awards: Watford Handyman, 2026/27 winner, Handyman Service of the Year" width="1400" height="700" decoding="async"><span><b>Award winning</b>Best Handyman of the Year Hertfordshire · 2025/26 &amp; 2026/27</span></aside></div>
+      <aside class="hero-award"><a class="hero-tp" href="https://uk.trustpilot.com/review/watfordhandyman.uk" target="_blank" rel="noopener" aria-label="Watford Handyman on Trustpilot: 4.8 out of 5 from 47 reviews"><span class="hero-tp-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 7.1 7.7.6-5.9 5 1.8 7.5L12 17.7l-6.7 4 1.8-7.5-5.9-5 7.7-.6z"/></svg><span class="hero-tp-word">Trustpilot</span></span><span class="hero-tp-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="hero-tp-score"><b>4.8</b> &middot; Excellent &middot; 47&nbsp;reviews</span></a><img src="assets/prestige-award-2026-27.jpg" alt="London &amp; South East England Prestige Awards: Watford Handyman, 2026/27 winner, Handyman Service of the Year" width="1400" height="700" decoding="async"><span><b>Award winning</b>Best Handyman of the Year Hertfordshire · 2025/26 &amp; 2026/27</span></aside></div>
       <p class="hero-facts"><span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><b>Est. 2005</b></span><span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><b>Family run</b></span><span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><b>Best Handyman of the Year</b> Hertfordshire 2025/26 &amp; 2026/27</span><span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><b>First hour £50</b></span></p>
     </div>
     <p class="scroll-hint" aria-hidden="true">scroll <i></i></p>
@@ -432,12 +451,12 @@ html.still .hero h1 .w span,html.still .hero h1 .it,html.still .hero .cta,html.s
         <blockquote class="review rv" style="transition-delay:.18s"><p>I booked Watford Handyman to put a long mirror back on a wall together with a couple of shelves and an additional shelf in a wardrobe. All completed successfully, did very well considering it&rsquo;s a Victorian property. Arrived on time and cleared up afterwards. Would certainly book again.&rdquo;</p><footer>Sandra Kay &middot; Watford</footer></blockquote>
         <blockquote class="review rv" style="transition-delay:.24s"><p>I moved into a house last year needing a fair bit of work and I have relied on the handyman services for much of this. Putting up blinds, securing fencing and garden door, patio paving, the list goes on. Also give friendly advice. I wholeheartedly recommend.&rdquo;</p><footer>W of London &middot; Watford</footer></blockquote>
         <div class="review tp rv fallback" style="transition-delay:.3s" id="tp-card" data-note="remove the fallback class once TrustBox is enabled in Trustpilot Business; the widget then loads and shows the live score">
-          <div class="trustpilot-widget" data-locale="en-GB" data-template-id="53aa8807dec7e10d38f59f32" data-businessunit-id="689d95ddc64a551852d8fffa" data-style-height="150px" data-style-width="100%" data-theme="dark"><a href="https://uk.trustpilot.com/review/watfordhandyman.uk" target="_blank" rel="noopener">Trustpilot</a></div>
-          <div class="tp-static"><p class="tp-score"><b>4.7</b> <span>Excellent</span></p><p class="tp-stars" aria-label="4.7 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p class="tp-body">40 reviews on Trustpilot.</p></div>
+          <div class="trustpilot-widget" data-locale="en-GB" data-template-id="53aa8807dec7e10d38f59f32" data-businessunit-id="6447d971345ebeb381a049d7" data-style-height="150px" data-style-width="100%" data-theme="dark"><a href="https://uk.trustpilot.com/review/watfordhandyman.uk" target="_blank" rel="noopener">Trustpilot</a></div>
+          <div class="tp-static"><p class="tp-score"><b>4.8</b> <span>Excellent</span></p><p class="tp-stars" aria-label="4.8 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p><p class="tp-body">47 reviews on Trustpilot.</p></div>
           <footer><a href="https://uk.trustpilot.com/review/watfordhandyman.uk" target="_blank" rel="noopener">Read all our reviews on Trustpilot &rarr;</a></footer>
         </div>
       </div>
-      <p class="reviews-src rv">Customer feedback from our customers and from Trustpilot, where Watford Handyman is rated 4.7 out of 5.</p>
+      <p class="reviews-src rv">Customer feedback from our customers and from Trustpilot, where Watford Handyman is rated 4.8 out of 5.</p>
     </div>
   </section>
 
